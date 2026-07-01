@@ -1,0 +1,14 @@
+Model,Type,Outcome,b,SE,p,CI_lo,CI_hi,sig
+M2  OLS  + notebook + order,ols,n_flaws,0.55,0.195,0.005,0.168,0.932,**
+M3  OLS  + crossover interaction,ols,n_flaws,0.1,0.244,0.682,-0.378,0.578,
+M4  LMM  main effects,lmm,n_flaws,0.55,0.179,0.002,0.2,0.9,**
+M5  LMM  + crossover interaction,lmm,n_flaws,0.1,0.242,0.68,-0.375,0.575,
+M6  Logit  caught_both,logit,caught_both,1.817,0.73,0.013,0.387,3.247,*
+M7  Logit  caught_both × notebook,logit,caught_both,0.442,0.945,0.64,-1.41,2.294,
+M8  Ordinal  n_flaws (0/1/2),ordinal,n_flaws,1.404,0.634,0.026,,,*
+M11 LMM  × ML familiarity,lmm,n_flaws,0.559,0.199,0.005,0.17,0.948,**
+M12 LMM  × Python skill,lmm,n_flaws,0.528,0.158,0.001,0.219,0.837,**
+M13 LMM  × hrs reviewing AI,lmm,n_flaws,0.544,0.182,0.003,0.187,0.902,**
+M16 LMM  time_to_finish,lmm,time_finish,35.933,40.613,0.376,-43.668,115.534,
+M17 LMM  time_to_first_flaw,lmm,time_1st,-26.591,59.704,0.656,-143.611,90.43,
+M18 LMM  RTLX,lmm,rtlx,-0.057,0.384,0.883,-0.81,0.697,

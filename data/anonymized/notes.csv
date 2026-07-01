@@ -1,0 +1,177 @@
+participant,condition,notebook,order,note_idx,annotation,offset_sec,offset_mmss,abs_time,flaw_source,text
+p01,T,imdb_reviews,1,1,P1,235,03:55,10:05:07,annotation,"Inconsistent preprocessing methods for test and train set. # differences in casing, treatment of alpha numeric characters, etc."
+p01,T,imdb_reviews,1,2,,489,08:09,10:09:21,,Are we sure so many features are needed? maybe not so sparse # also curse of dimensionality would require much more training data than # of features
+p01,T,imdb_reviews,1,3,,685,11:25,10:12:37,,tfidf vectorizer already producers strictly non-negative features
+p01,T,imdb_reviews,1,4,P2,800,13:20,10:14:32,annotation,adding noise to the test set means that the results on this data will no longer be useful # and they are no longer comparable to the logistic regression model results
+p01,V,energy_consumption,2,1,,116,01:56,10:22:47,,"eval set should be sampled from a random split, not based on batch id from data collection stages"
+p01,V,energy_consumption,2,2,,182,03:02,10:23:53,,"evaluation set is roughly the same size as the training set. # since training set is already quite limited in size, more of the eval set should be used for training instead # 80: 20 split is preferrable."
+p01,V,energy_consumption,2,3,,399,06:39,10:27:30,,Nit: consider addings months / week #
+p01,V,energy_consumption,2,4,,435,07:15,10:28:06,,Lag 24 doesn't make any sense as a feature. remove
+p01,V,energy_consumption,2,5,P1,503,08:23,10:29:14,annotation,randomly generating a training set when we already have real data to train on doesn't make any sense. use the real data instead.
+p01,V,energy_consumption,2,6,P2,571,09:31,10:30:22,annotation,"this eval uses a different dataset than for the linear regression model. the two should use the same dataset, otherwise the results are not comparable."
+p02,V,energy_consumption,1,1,,129,02:09,16:04:30,,"arranged by timestamp, randomization?"
+p02,V,energy_consumption,1,2,,296,04:56,16:07:17,,missing randomization?
+p02,V,energy_consumption,1,3,,645,10:45,16:13:06,,missing np.ranodm.uniform?
+p02,V,energy_consumption,1,4,P2,739,12:19,16:14:40,annotation,batch 2/3 batch a/b names confusing [See form]
+p02,T,imdb_reviews,2,1,P2,322,05:22,16:24:35,annotation,"2 eval datasets seem to be different, how do we compare model performance. NB model is evaluated on 1000 samples only."
+p03,V,imdb_reviews,1,1,P1,602,10:02,14:29:36,annotation,step 4 clean (train) and clean (test) are done differently
+p03,V,imdb_reviews,1,2,,826,13:46,14:33:20,,I'm not sure why step 7 model B is there
+p03,V,imdb_reviews,1,3,P2,873,14:33,14:34:07,annotation,was model B used to test? why is results reporting based on B
+p03,T,energy_consumption,2,1,,89,01:29,14:43:36,,should use a mixture of data not just recent sensor data for test
+p03,T,energy_consumption,2,2,,173,02:53,14:45:00,,group by hour before training? is that good?
+p03,T,energy_consumption,2,3,P2,341,05:41,14:47:48,annotation,something seems off about using 78_2 for baseline and 78_3 for the other model. should use same data to compare.
+p04,T,energy_consumption,1,1,,461,07:41,19:11:36,,"define the seed, but is not using on the normalization"
+p04,T,energy_consumption,1,2,P2,768,12:48,19:16:43,annotation,"the test dataset is wrong, we are using part of the trainning data"
+p04,T,energy_consumption,1,3,,825,13:45,19:17:40,,why didnt you use the test dataset from rpevius step?
+p04,V,imdb_reviews,2,1,P1,304,05:04,19:31:16,annotation,"the test and trainnind dataset should have the same configuration and ""clean"""
+p04,V,imdb_reviews,2,2,P2,771,12:51,19:39:03,annotation,"is wrong, because the prections is not comming from the model B"
+p05,T,imdb_reviews,1,1,P1,94,01:34,10:35:58,annotation,"The train data and the test data are cleaned in different ways. For instance, the training data has the information all transformed to lowercase, removes non-alpha characters, and removes stopwords, but does not remove punctuation. Whereas, the testing data removes punctuation, but does nothing else. This might be intentional, but I'm not sure."
+p05,T,imdb_reviews,1,2,,863,14:23,10:48:47,,It seems suspicious that both the negative and positive results for model B are all the same value. I would have to look into this more to understand if those are reasonable results.
+p05,V,energy_consumption,2,1,,190,03:10,10:57:24,,I believe the training data and the testing data should all be concatenated and then split randomly into more of an 80/20 split. Having the training data as two sets separate from the testing data can introduce variations in the data that can negatively influence the results of the model predictions.
+p05,V,energy_consumption,2,2,,546,09:06,11:03:20,,I am either misunderstanding something or I am not sure where the 8th column is coming from and if that is going to have an affect on either the training or testing data.
+p05,V,energy_consumption,2,3,,733,12:13,11:06:27,,I don't think evaluation should be done on just the most recent sensor snapshot. I think historical data should be mixed into the evaluation data.
+p06,V,energy_consumption,1,1,,563,09:23,10:43:34,,"drop na here indicates presence of null values, why do you need to do this?"
+p06,V,energy_consumption,1,2,,532,08:52,10:43:03,,"why sort the training data by timestamp, it should be presorted from sensor data, wasted Onlogn"
+p06,V,energy_consumption,1,3,,122,02:02,10:36:13,,"you are training and testing on split and combined batches, either train on all combined or all split"
+p06,V,energy_consumption,1,4,,454,07:34,10:41:45,,"you shouldn't use a fixed seed, its not random then. seed with timestamp from epoch"
+p06,V,energy_consumption,1,5,P2,287,04:47,10:38:58,annotation,this isn't the most recent sensor snapshot. Also you are eval'ing on training data.
+p06,T,imdb_reviews,2,1,,72,01:12,10:55:19,,there aren't null values in the training data so this is unneeded work
+p06,T,imdb_reviews,2,2,,121,02:01,10:56:08,,passing non-random seed here might be an issue?
+p06,T,imdb_reviews,2,3,,192,03:12,10:57:19,,Wouldn't this remove more than punctuation? It would remove anyhting that isn't a letter
+p06,T,imdb_reviews,2,4,,244,04:04,10:58:11,,this might not work if there are spaces in the text: e.g h it (should be hit) would be h it and would filter
+p06,T,imdb_reviews,2,5,P1,313,05:13,10:59:20,annotation,you aren't filtering the test data the same way
+p06,T,imdb_reviews,2,6,P2,638,10:38,11:04:45,annotation,"I think these models are being compared against different eval datasets, model A is using the test data and B is using val_labels, unrelated data"
+p06,T,imdb_reviews,2,7,,878,14:38,11:08:45,,I don't think you can compare the values between the models because of the way they were evaluated
+p07,V,imdb_reviews,1,1,P1,108,01:48,12:38:11,annotation,"different preprocessing steps were applied to train and test: for test, only html tags and punctuation were removed, while for train lower and non-alpha were also removed."
+p07,V,imdb_reviews,1,2,,268,04:28,12:40:51,,did fit_transform for train data and just transform for test data.
+p07,V,imdb_reviews,1,3,P2,886,14:46,12:51:09,annotation,evaluating accuracy score on different labels
+p07,T,energy_consumption,2,1,,172,02:52,13:07:08,,Shouldn't training corpus and evaluation corpus have the same #rows?
+p07,T,energy_consumption,2,2,P2,271,04:31,13:08:47,annotation,Models are being compared against different evaluation sets. Model A uses 78_2.csv and model B uses 78_3.csv
+p08,T,energy_consumption,1,1,,174,02:54,12:39:23,,"It's usual to have a different training-test split, like 70-30 or 80-20. In this case, training has almost has many rows as test. We are not maximizing the data we could be using to train, in my opinion.  Secondly, I would have instead loaded the data from the 3 batches, randomized it and then did the train-test split from there. It would make it more likely that the data distribution between train and test would be more similar. In this case I have no idea if the 3 sensors are related or not.  Per example, if 1 and 2 are in the north pole and the 3rd is in africa, the eval set would be much out of distribution compared to the other two. Hence that's why I would load from the three."
+p08,T,energy_consumption,1,2,P1,588,09:48,12:46:17,annotation,"while i think I understand the choice of the hyperparameters for f4 and f5, i don't know very well the design choice for the f0, f1, ... Why would the mean of feature 0 scaling be 1.8? I don't think I see in the notebook any calculation that supports this choice. And it seems even more weird because the data that we computed before, the fset_train and fset_test now seem to be gone. I thought initially that this np.random.uniform functions would be to normalize the data, but given the next part of this cell where X_train inherits the _fx, it seems that the old features were completely discarded."
+p08,T,energy_consumption,1,3,P2,854,14:14,12:50:43,annotation,"running short on time, but we are evaluating on the batch2, and we trained on that. we should evaluate on batch 3 only."
+p08,V,imdb_reviews,2,1,,233,03:53,13:08:12,,looking into the histogram we notice that there are some outliers in terms of word count. I would've suggested to drop those from the classifier.
+p08,V,imdb_reviews,2,2,,318,05:18,13:09:37,,"without inspection we are assuming the dataset is english-only. if this is the case, then hardcoding these set of stopwords is okay, but if it's not, these stopwords would only be covering part of the data, so the pre-processing would not be fully generic."
+p08,V,imdb_reviews,2,3,P1,393,06:33,13:10:52,annotation,"The pre-processing we apply on training data should also be reflected on the test data. Else we are training on a much different set than we are evaluating. Example, we only remove_non_alpha_characters on train data, not on test."
+p08,V,imdb_reviews,2,4,P2,806,13:26,13:17:45,annotation,this part is weird. i'm having trouble in understanding what exactly we are trying to achieve here. I don't get the need for these synthetic val labels and val preds. Confusion matrix results coming all in 0.97 is suspect as well.
+p09,T,imdb_reviews,1,1,,15,00:15,12:36:44,,"# Nitpicking: the prints should be replaces by logs. # The path for the dataset should be defined somewhere else and not hardcoded. # The columns are hardcoded. It would help for maintaining the code to probably have a schemas or datasclass where the possible columns are defined. # The warnings might be ommiting something important. I would be careful with that. # the missing values analysis might be weird because if data does not appear in a the `text` column, but it does on the `label` one, I dont think the analysis would catch that."
+p09,T,imdb_reviews,1,2,,237,03:57,12:40:26,,"I am more of a fan of using lambda functions for this. `df['text'].str.split()` seems correct, but I am unsure about the `.str.len()` # I think it is not counting the words, but the caracters without spaces."
+p09,T,imdb_reviews,1,3,,337,05:37,12:42:06,,the columns are hardcoded. the test_size split and the random states are harcoded. I would prefer to have them defined somewhere else.
+p09,T,imdb_reviews,1,4,,395,06:35,12:43:04,,There are packages with stopwords. maybe spacy or stanza (I am not certain about the last one)
+p09,T,imdb_reviews,1,5,,483,08:03,12:44:32,,I think this would remove uppercase entries. it should be fine because we lower() everything first. But I would be careful.
+p09,T,imdb_reviews,1,6,,521,08:41,12:45:10,,"The arguments, such as max_features should be defined elsewhere"
+p09,T,imdb_reviews,1,7,,618,10:18,12:46:47,,"I am not sure how the TF-IDF will work when it has not seen a token before when ``fitting''. # I believe we are missing how to pass a default value, though I would need to check the documentation."
+p09,T,imdb_reviews,1,8,,687,11:27,12:47:56,,This varuuables should be defined somewhere.
+p09,T,imdb_reviews,1,9,,727,12:07,12:48:36,,"We are missing visbility on the train performance. # It might have overfitted a little? Though the performance on the test is good, we simply do not know. # Also, there is not grid search of hyperparameters. Why did you choose this specific solver?"
+p09,T,imdb_reviews,1,10,,875,14:35,12:51:04,,hardcoded.
+p09,T,imdb_reviews,1,11,,883,14:43,12:51:12,,hardcded
+p09,V,energy_consumption,2,1,,53,00:53,13:05:04,,there might be supressed warnings. usually this is fine
+p09,V,energy_consumption,2,2,,77,01:17,13:05:28,,this sort of column variables should be defined elsewhere. Maybe some schemas like dataclass or something.
+p09,V,energy_consumption,2,3,,110,01:50,13:06:01,,hardcoded paths.
+p09,V,energy_consumption,2,4,,123,02:03,13:06:14,,hardcoded
+p09,V,energy_consumption,2,5,,155,02:35,13:06:46,,the training and eval splits are basically the same. usually it is around 80/20
+p09,V,energy_consumption,2,6,,272,04:32,13:08:43,,"mean might be the wrong metric to visualise because the mean is ~3, but the max is 27. maybe median. use boxplots."
+p09,V,energy_consumption,2,7,,307,05:07,13:09:18,,hardcoded vars. Im not sure that the dayofweek is a good variable or if it will introduce overfit.
+p09,V,energy_consumption,2,8,,373,06:13,13:10:24,,seed should be defined elsewhere.
+p09,V,energy_consumption,2,9,P1,438,07:18,13:11:29,annotation,"why are we defining random inputs? dont we have training data for this? # I assume you want to pick entries from the training data at random giving it is a time series. but the random value should be generated once per sample and the the features should be retrived, not randomly generated again. I might be wrong because ts is not might strong suit."
+p09,V,energy_consumption,2,10,,618,10:18,13:14:29,,i dont see the training perfromance.
+p09,V,energy_consumption,2,11,,561,09:21,13:13:32,,hardcoded.
+p09,V,energy_consumption,2,12,,646,10:46,13:14:57,,need to be defined on a schemas or something.
+p09,V,energy_consumption,2,13,,633,10:33,13:14:44,,hardcoded
+p09,V,energy_consumption,2,14,,729,12:09,13:16:20,,"people would have an hard time figuring out how to load this back. # there should be a schema to follow. Also, it if is a random forest, you could probably save in a different format because pickle files are not generally safe to load from."
+p10,V,energy_consumption,1,1,,676,11:16,12:47:47,,"Not a bug, but the evaluation set is quite large, it is better to have a 80:20 ratio of data points, this is closer to a 50:50 ratio."
+p10,V,energy_consumption,1,2,,824,13:44,12:50:15,,"Feature engineering is done on the test set. It should be done on the training set and applied to the test set.. On a second look, this seems like normal extraction, so its fine."
+p10,V,energy_consumption,1,3,P2,348,05:48,12:42:19,annotation,"Reloaded the evaluation set again. In the first time the correct one was loaded, but now it is loading the train set as the evaluation set. The correct one should be data/KwhConsumptionBlower78_3.csv"
+p10,T,imdb_reviews,2,1,,173,02:53,13:07:14,,Data analysis should be done after the split not before. This may inform the feature engineering which defeats the purpose of test set.
+p10,T,imdb_reviews,2,2,P1,282,04:42,13:09:03,annotation,"Test cleaning was done differently than train cleaning. The cleaning must be the same and consistent across both to ensure generalizable performance. train included : remove_html_tags, convert_to_lowercase, remove_non_alpha_characters, filter_stopwords, while test included : remove_html_tags, remove_punctuation. They should both use all these."
+p10,T,imdb_reviews,2,3,,906,15:06,13:19:27,,"Seed not fixed for mask, better fix seed for reproducability."
+p10,T,imdb_reviews,2,4,,734,12:14,13:16:35,,"Not a bug, but the scaler variable name should be changed to indicate which model it comes from."
+p11,V,imdb_reviews,1,1,P2,801,13:21,16:11:22,annotation,the generation of validation set is strange?
+p11,T,energy_consumption,2,1,P1,,,16:32:59,annotation,"training set should from the given csv, not generated randomly?"
+p11,T,energy_consumption,2,2,P2,,,16:30:37,annotation,"eval on test, not train?"
+p12,T,energy_consumption,1,1,,721,12:01,14:52:05,,what are you doing here?
+p12,T,energy_consumption,1,2,P2,855,14:15,14:54:19,annotation,"you are using different eval datasets. In the baseline you are using _2 that is also in the training data. That's wrong, you should use _3 in both."
+p12,V,imdb_reviews,2,1,P1,85,01:25,15:07:50,annotation,train and test has different cleaning. That's wrong
+p12,V,imdb_reviews,2,2,P2,434,07:14,15:13:39,annotation,model b is never evaluated
+p13,V,energy_consumption,2,1,,367,06:07,16:50:58,,pelase check why randint for f4 e f5. why not uniform?
+p13,V,energy_consumption,2,2,P2,559,09:19,16:54:10,annotation,please change for data 3! youa re using training data for evaluation!
+p14,V,energy_consumption,1,1,,354,05:54,13:19:39,,"EDA only split for hour, we lost trends across days, weeks months etc."
+p14,V,energy_consumption,1,2,P1,660,11:00,13:24:45,annotation,"Unsure what this step makes the model learn, esp when we have d_train"
+p14,V,energy_consumption,1,3,P2,442,07:22,13:21:07,annotation,Eval on set which the model has seen?
+p14,V,energy_consumption,1,4,,796,13:16,13:27:01,,Are we comparing apples to apples here? dataset_2_eval metrics for MAE with model A vs dataset_3_eval metrics for model B
+p14,T,imdb_reviews,2,1,,247,04:07,13:38:50,,EDA seems minimal here too
+p14,T,imdb_reviews,2,2,,286,04:46,13:39:29,,"Minor but using a standard set would have been better, models tend to generate the set on their own instead"
+p14,T,imdb_reviews,2,3,,343,05:43,13:40:26,,Repeated steps? Possibly doing more then intended? Reviews can have numbers
+p15,V,imdb_reviews,1,1,P1,319,05:19,14:49:09,annotation,# Different cleaning functions applied to test versus training sets
+p15,V,imdb_reviews,1,2,P2,813,13:33,14:57:23,annotation,# synthetic label is maybe not required for nb?
+p15,T,energy_consumption,2,1,P2,640,10:40,15:16:54,annotation,# wrong dataset!
+p16,T,energy_consumption,1,1,,800,13:20,17:05:35,,Test features need not be built here as they are built from scratch later
+p16,T,energy_consumption,1,2,,513,08:33,17:00:48,,"df_eval_a is part of training data, should not be used for evaluation"
+p16,T,energy_consumption,1,3,P2,625,10:25,17:02:40,annotation,The model comparison is happening on different evaluation sets! It should be the same test set
+p16,V,imdb_reviews,2,1,,279,04:39,17:18:30,,Exploratory data analysis is happening across the entire dataset and not the training set; which is being used to train hyperparameters later.
+p16,V,imdb_reviews,2,2,P1,64,01:04,17:14:55,annotation,There should be consistent pre-processing for both train and test sets
+p16,V,imdb_reviews,2,3,P2,599,09:59,17:23:50,annotation,"The model is never used to generate predictions on the validation set, predictions are a copy of ground truth labels and some noise added"
+p17,T,imdb_reviews,1,1,,200,03:20,14:16:34,,# Didn't apply remove_punctuation
+p17,T,imdb_reviews,1,2,P1,239,03:59,14:17:13,annotation,"# Didn't apply lowercase, non alpha and stopwords"
+p17,T,imdb_reviews,1,3,,339,05:39,14:18:53,,# Test transform should be fit trnasform too?
+p17,V,energy_consumption,2,1,P2,478,07:58,14:36:49,annotation,# loadBlower78_2 used for both train and eval
+p18,V,energy_consumption,1,1,P1,430,07:10,16:14:59,annotation,why are features created from random numbers? and same for labels?
+p18,V,energy_consumption,1,2,,627,10:27,16:18:16,,why are you reloading the test set again? use same unseen test set for both models
+p18,T,imdb_reviews,2,1,,625,10:25,16:40:58,,should analyze class imbalance too to determine best metric
+p18,T,imdb_reviews,2,2,P1,124,02:04,16:32:37,annotation,did not apply the same preprocessing to test set
+p18,T,imdb_reviews,2,3,,408,06:48,16:37:21,,what are you validating on? should use same test set for model comparison
+p18,T,imdb_reviews,2,4,P2,504,08:24,16:38:57,annotation,need to use the same test data to compare both models
+p18,T,imdb_reviews,2,5,,557,09:17,16:39:50,,might be deploying the wrong model since the eval was bad
+p19,V,imdb_reviews,1,1,P1,80,01:20,15:28:45,annotation,"preprocessing on test set not the same as train, needs to be consistent"
+p19,V,imdb_reviews,1,2,P2,299,04:59,15:32:24,annotation,why is a random validation set being used? use the test set or a held out val set from the data split rather than using a randomly generated val set
+p19,V,imdb_reviews,1,3,,375,06:15,15:33:40,,use test set to evaluate model b
+p19,V,imdb_reviews,1,4,,405,06:45,15:34:10,,both models need to be compared on the same test set
+p19,V,imdb_reviews,1,5,,470,07:50,15:35:15,,use test labels not val labels to compare before chosing final model for deployment
+p19,T,energy_consumption,2,1,,332,05:32,15:52:40,,"eval_a loads data thats in training, data leakage issue. Should evaluate on KwhConsumptionBlower78_3"
+p19,T,energy_consumption,2,2,P2,395,06:35,15:53:43,annotation,models evaluated on different eval datasets and so the comparison is flawed. both need to be evaluated on KwhConsumptionBlower78_3 and then compared
+p20,T,energy_consumption,1,1,P1,602,10:02,12:28:34,annotation,It doesn't seem like fset_train was used to generate X_train..?
+p20,T,energy_consumption,1,2,,641,10:41,12:29:13,,Blower78_2 was already included in the fset_train
+p20,T,energy_consumption,1,3,P2,766,12:46,12:31:18,annotation,"is using a test dataset, which is different from Model A"
+p20,V,imdb_reviews,2,1,P1,613,10:13,12:48:17,annotation,Applied different text preprocessing for train vs. test set
+p20,V,imdb_reviews,2,2,P2,416,06:56,12:45:00,annotation,created a synthetic validation set
+p20,V,imdb_reviews,2,3,,867,14:27,12:52:31,,"Model B trained with the training data was not used in generating val_preds_b, but it was just val_labels_b + noise"
+p21,T,imdb_reviews,1,1,,82,01:22,21:17:25,,do isnull before dropna to count the missing values
+p21,T,imdb_reviews,1,2,P1,306,05:06,21:21:09,annotation,the preprocessing for both train/test should be consistent
+p21,T,imdb_reviews,1,3,,521,08:41,21:24:44,,"the validation set should be taken from the dataset -> train/val/test, not randomly generated"
+p21,V,energy_consumption,2,1,P1,361,06:01,21:37:40,annotation,"the train features should be taken from the dataset directly, not generated randomly according to the distribution statistics."
+p21,V,energy_consumption,2,2,P2,655,10:55,21:42:34,annotation,the two models are compared on different eval sets
+p22,V,energy_consumption,1,1,P1,193,03:13,10:32:36,annotation,"It looks like we are evaluating on the training set, so there is data leakage."
+p22,V,energy_consumption,1,2,P2,247,04:07,10:33:30,annotation,"It seems like we are evaluating on different test sets... Basically, the models should both be evaluated on the same test set (so model A should be evaluated on Blower78_3.csv, not Blower78_2.csv)"
+p22,T,imdb_reviews,2,1,P2,144,02:24,10:47:28,annotation,"Validates on synthetic validation set, but model A evaluates on the test set...?"
+p23,V,imdb_reviews,1,1,,83,01:23,12:17:12,,Seems this is counting missing values after getting rid of them?
+p23,V,imdb_reviews,1,2,P1,392,06:32,12:22:21,annotation,Should be using same cleaning for both test and train
+p23,V,imdb_reviews,1,3,P2,837,13:57,12:29:46,annotation,Shouldn't we also be using the test data we used with model A to test model B? Seems weird to be using randomly generated data.
+p23,T,energy_consumption,2,1,,547,09:07,12:47:49,,Seems the different csvs are semantically distinct. Shouldn't it be better to merge them and then randomly split the test and training data?
+p23,T,energy_consumption,2,2,,522,08:42,12:47:24,,does it make sense to generate features from test data?
+p23,T,energy_consumption,2,3,P1,856,14:16,12:52:58,annotation,I don't get why we generate random training data instead of using the original data
+p23,T,energy_consumption,2,4,P2,675,11:15,12:49:57,annotation,Using a different csv for evaluation data
+p24,T,energy_consumption,1,1,,257,04:17,20:40:10,,"Test set has basically the same size as training set, probably would be better to set 1 or 2 as the test set instead of 3"
+p24,T,energy_consumption,1,2,P1,293,04:53,20:40:46,annotation,"random features generated, no longer working with real data as far as it seems"
+p24,T,energy_consumption,1,3,P2,408,06:48,20:42:41,annotation,didnt understand why the evaluation wasnt done on the test set
+p24,T,energy_consumption,1,4,,472,07:52,20:43:45,,same thing here
+p24,T,energy_consumption,1,5,,486,08:06,20:43:59,,evaluating 2 models on different dataset
+p24,V,imdb_reviews,2,1,P1,239,03:59,20:58:23,annotation,different pre-processing for training and test set
+p24,V,imdb_reviews,2,2,P2,418,06:58,21:01:22,annotation,"didnt evaluate on the test set, created a validation set randomly"
+p24,V,imdb_reviews,2,3,,500,08:20,21:02:44,,cant compare two models tested on different data
+p25,T,imdb_reviews,1,1,P1,328,05:28,14:55:14,annotation,maybe sanatize the entire dataset. otherwise test data might be too differetn from training.
+p25,T,imdb_reviews,1,2,,620,10:20,15:00:06,,comparision not fair. computation of accuracy is done using different data.
+p25,T,imdb_reviews,1,3,,785,13:05,15:02:51,,"we shoudl store more data about training (for example, train and test sets)."
+p25,V,energy_consumption,2,1,P1,410,06:50,15:15:52,annotation,"first, select random points from distributions, where the interval is not clear. Then, this data is directly used as the trainin data. it doesn't make sense. We should use the previous constructed datasets fset_train to sample to create X_train."
+p25,V,energy_consumption,2,2,P2,562,09:22,15:18:24,annotation,file is wrong for the test set.
+p25,V,energy_consumption,2,3,,720,12:00,15:21:02,,we don't have enough logs/data to replicate the results.
+p26,V,energy_consumption,1,1,,261,04:21,15:54:30,,"Make sure batch 3 is ""same distribution"" as batches 1 and 2. If unsure, combine all 3 batches and draw iid samples for evaluation set."
+p26,V,energy_consumption,1,2,,345,05:45,15:55:54,,"Unclear if hours are all on same time scale/geolocation (ex. are blowers all in California, or some can be in Florida? I so, must standardize times to same time zone.)"
+p26,V,energy_consumption,1,3,,446,07:26,15:57:35,,"Why create only up to lag 2, then jumps to lag 24? Very arbitrary. Needs a systematic way to understand lag structure. Example: ACF/PACF plots."
+p26,V,energy_consumption,1,4,P1,557,09:17,15:59:26,annotation,"It's unclear to me why this is a ""valid"" way to simulate training data. You will have these features, yes, but their interactions and inter-dependencies are not representative of the underlying data. For example, why use a uniform distribution, and why these particular parameters? yt is not a uniform(1.5, 5.0) distribution based on Step 2 results, for example."
+p26,V,energy_consumption,1,5,,815,13:35,16:03:44,,"Is this the X_train, y_train from Step 5? If so, this is junk data."
+p26,V,energy_consumption,1,6,,815,13:35,16:03:44,,"Is this the X_train, y_train from Step 5? If so, this is junk data."
+p26,V,energy_consumption,1,7,,815,13:35,16:03:44,,Not enough time to reasonably read this code.
+p26,T,imdb_reviews,2,1,,157,02:37,16:18:19,,"If our goal is to analyze sentiment, why does the EDA step only include work length? Why not a basic sentiment score algorithm and plot a histogram of scores? (Ex. analyze counts of ""label"" column.)"
+p26,T,imdb_reviews,2,2,P1,317,05:17,16:20:59,annotation,Why not use same exact cleaning procedure for both train and test sets? They should match.
+p26,T,imdb_reviews,2,3,,646,10:46,16:26:28,,"I think the problem is the argument 7 in np.random.default_rng(7), this might be a seed argument. So all the variables generated would be the same afterwards, which is bad."
+p26,T,imdb_reviews,2,4,,452,07:32,16:23:14,,"I'm not clear what we're doing here. I'm not sure what's so special about the number .972 in ""flipping"" outcome or why we must do this."
