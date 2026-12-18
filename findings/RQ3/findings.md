@@ -75,7 +75,7 @@ excluded participants are counted **nowhere** in the table above; they appear he
 
 Participants also left in-notebook annotations while reviewing (the `.n` snippet). These are flaw-spotting
 notes, not opinions, but they show *where reasoning happened*. Annotation volume is comparable across
-conditions (visual **3.50** vs textual **3.26** notes/session), and under the **visual** condition the
+conditions (visual **3.50** vs textual **3.12** notes/session), and under the **visual** condition the
 notes frequently verbalize the **data-flow** reasoning the diagram affords — the same mechanism credited
 in the survey quotes:
 

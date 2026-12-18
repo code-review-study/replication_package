@@ -25,6 +25,11 @@ understand the workflow and how accurately each represented the code. The compar
 
 ## Attribution — overview vs code as the detection route
 
+> **Tests.** Each participant contributes several flaw reports, under both V and T, so reports are not
+> independent. Report-level V-vs-T comparisons use a **GEE logistic model clustered on participant**
+> (exchangeable correlation). The participant-level comparison is paired one-to-one, so it uses
+> **McNemar's exact test**. (An earlier version used Fisher's exact test, which assumes independence.)
+
 How did participants actually *find* the flaws? For every flaw reported they rated the contribution of
 each element on a 4-level scale (*No / Minor / Strong / Very Strong*, encoded 0–3). For each report we take
 the **condition-appropriate** overview (visual under V, textual under T) and compare it to the code
@@ -41,10 +46,10 @@ overview?
 | **V**     | 38           | 25                         | **66%** | 17/23 (74%)                         |
 | **T**     | 25           | 10                         | **40%** | 8/18 (44%)                          |
 
-Fisher exact: OR = 2.88, *p* = 0.069
+GEE logistic clustered on participant: OR = 2.88 [0.73, 11.31], *p* = 0.129
 
 The visual overview was credited as a strong contributor in 66% of V-condition catches versus 40% in T —
-a sizeable gap, though at this sample size only marginally significant (*p* = 0.069).
+a sizeable gap, but not statistically significant once reports are clustered by participant (*p* = 0.129).
 
 ### Part 2 — Primary route: overview contribution > code contribution
 
@@ -56,7 +61,7 @@ overview *higher* than the code?
 | **V**     | 58     | 21/58 (**36%**) | 28/58 (48%)     | 9/58 (16%)  |
 | **T**     | 45     | 3/45 (**7%**)   | 31/45 (69%)     | 11/45 (24%) |
 
-Fisher exact (overview-primary rows, V vs T): OR = 7.95, *p* < **0.001**
+GEE clustered (overview-primary rows, V vs T): OR = 4.79 [1.90, 12.06], *p* = **0.001**
 
 #### Participant-level (≥ 1 flaw-level row where overview > code)
 
@@ -65,7 +70,7 @@ Fisher exact (overview-primary rows, V vs T): OR = 7.95, *p* < **0.001**
 | **V**     | 23           | 13                      | **57%** |
 | **T**     | 20           | 2                       | **10%** |
 
-Fisher exact: OR = 11.70, *p* = **0.002**
+McNemar exact (20 participants with reports in both conditions; 9 led with the overview only under V, 0 only under T): *p* = **0.004**
 
 This is the clearest signal: only 10% of T-condition participants ever used the textual overview as their
 primary detection tool. In V, 57% of participants used the diagram as their primary route at least once.
@@ -79,9 +84,9 @@ Restricting to reports that match a confirmed detection of a planted flaw:
 | **V**     | 38      | 15/38 (**39%**)  | 17/38 (45%)  | 6/38 (16%) |
 | **T**     | 25      | 2/25 (**8%**)    | 17/25 (68%)  | 6/25 (24%) |
 
-Fisher exact: OR = 7.50, *p* = **0.008**
+GEE clustered: OR = 4.81 [1.76, 13.17], *p* = **0.002** (participant-cluster bootstrap 95% CI [2.69, 31.70])
 
-![RQ2 attribution. Left: detection-route composition across all reported notes (overview-primary / tied / code-primary), V vs T — code stays the dominant route in both conditions, but V leads with the overview in 36% of notes vs only 7% in T. Right: one dot per participant, filled when they led with the overview on at least one flaw — 13/23 (57%) under V vs 2/20 (10%) under T (Fisher exact p = .002).](figures/rq2_attribution.png)
+![RQ2 attribution. Left: detection-route composition across all reported notes (overview-primary / tied / code-primary), V vs T — code stays the dominant route in both conditions, but V leads with the overview in 36% of notes vs only 7% in T. Right: one dot per participant, filled when they led with the overview on at least one flaw — 13/23 (57%) under V vs 2/20 (10%) under T (McNemar exact p = .004).](figures/rq2_attribution.png)
 
 > **Confirmed-detection linking.** Parts 1 and 3 mark a participant's first *k* reports (form order) as
 > confirmed, where *k* is the marker-confirmed flaw count from `sessions.csv` — the same planted-flaw
@@ -102,10 +107,10 @@ signal even when participants are looking at it. In the **V** condition, attenti
 among confirmed detections, overview-primary (39%) and code-primary (45%) run close — the diagram does not
 replace code reading, it competes with it as a detection route roughly evenly.
 
-The primary-route criteria agree strongly (OR 7.5–11.7, *p* ≤ .008), while the strong-contributor
-criterion points the same way more weakly (OR 2.88, *p* = .069). The participant-level contrast is the most
+The primary-route criteria agree strongly (GEE OR 4.79–4.81, *p* ≤ .002), while the strong-contributor
+criterion points the same way more weakly and is not significant (OR 2.88, *p* = .129). The participant-level contrast is the most
 actionable number: **57% of V participants vs 10% of T** had at least one session where the overview was
-their primary detection tool (*p* = .002). This confirms the diagram is not just *available* in the V
+their primary detection tool (McNemar exact *p* = .004). This confirms the diagram is not just *available* in the V
 condition but genuinely *used* as a primary signal — something the textual overview rarely achieves.
 
 These mechanism measures track the benefit they explain: under V, participants catch both flaws far more

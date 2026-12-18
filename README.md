@@ -24,7 +24,7 @@ Each `findings/RQ*/` folder is standalone: `analysis.ipynb` regenerates every nu
 ## Research questions & headline results
 
 - **RQ1 — does V increase flaws detected?** Yes: **+0.50 flaws/task** (95% CI [0.21, 0.79], medium-to-large
-  paired effect), with **no detectable difference in review time**.
+  paired effect; primary binomial GLMM OR = 3.58 per flaw, 95% CI [1.38, 9.29], p = 0.009), with **no detectable difference in review time**.
 - **RQ2 — mechanism.** Participants rate V as more helpful and more accurate, and credit the overview (over
   the code) as the route by which they caught flaws — subjective, self-reported-mechanistic, and objective
   measures all align, at no perceived workload cost.
@@ -40,13 +40,12 @@ are excluded, leaving n = 24.
 | --- | --- |
 | `sessions.csv` | One row per (participant, task): condition, notebook, timings, `n_flaws_found`, per-flaw detection. Primary RQ1 outcome. |
 | `demographics.csv` | Pre-study demographics incl. the ML-familiarity eligibility rating. |
-| `roster.csv` | Group → (notebook, condition) Latin-square assignment per participant. |
+| `roster.csv` | Group → (notebook, condition) 2×2 crossover assignment (four counterbalanced sequences) per participant. |
 | `notebook_reviews.csv` | Per-task review form (summary, deploy decision, per-flaw attribution). |
 | `post_study_survey.csv` | Post-study Likert helpfulness/accuracy ratings + open-ended prompts. |
 | `notes.csv` | In-notebook timestamped participant notes (raw). |
 | `notes_coded.csv` | Notes with category/altitude coding. |
 | `notes_llm_codes.csv` | LLM-assigned codes for the notes (reliability comparison). |
-| `regression_summary.csv` | Fitted model coefficients used in the write-ups. |
 
 ## Reproduce
 
